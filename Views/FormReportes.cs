@@ -19,7 +19,9 @@ namespace SIGIVE.Views
         // Evita que los eventos (CheckedChanged, ValueChanged...) se ejecuten mientras se arma el formulario
         private bool inicializado = false;
 
-        // Constructor
+        /// <summary>
+        ///     Crea el formulario de reportes con los últimos 30 días y carga todas las pestañas.
+        /// </summary>
         public FormReportes()
         {
             InitializeComponent();
@@ -437,11 +439,14 @@ namespace SIGIVE.Views
             ConfigurarColumnas((DataGridView)sender);
         }
 
+        // Actualizar: vuelve a cargar todas las pestañas con el rango de fechas elegido
         private void btnActualizar_Click(object sender, EventArgs e)
         {
             CargarTodo();
         }
 
+        // Al elegir otro cliente en el filtro se recarga solo la pestaña Ventas.
+        // SelectionChangeCommitted solo se dispara cuando el USUARIO cambia la opción (no al cargar el ComboBox)
         private void cboClienteFiltro_SelectionChangeCommitted(object sender, EventArgs e)
         {
             try
@@ -458,6 +463,7 @@ namespace SIGIVE.Views
             }
         }
 
+        // Al seleccionar otra venta, se muestra su detalle a la derecha
         private void dgvVentas_SelectionChanged(object sender, EventArgs e)
         {
             if (!inicializado)
@@ -505,16 +511,19 @@ namespace SIGIVE.Views
             btnExportarPdf.Enabled = hayTabla;
         }
 
+        // Exporta la tabla de la pestaña actual a Excel
         private void btnExportarExcel_Click(object sender, EventArgs e)
         {
             ExportarPestanaActual(false);
         }
 
+        // Exporta la tabla de la pestaña actual a PDF
         private void btnExportarPdf_Click(object sender, EventArgs e)
         {
             ExportarPestanaActual(true);
         }
 
+        // Cierra el formulario y vuelve al menú
         private void btnCerrar_Click(object sender, EventArgs e)
         {
             Close();

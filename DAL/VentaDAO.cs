@@ -43,7 +43,11 @@ namespace SIGIVE.DAL
                     // 2. Por cada producto: descontar stock y guardar el detalle
                     foreach (DetalleVentaDTO detalle in venta.Detalles)
                     {
-                        // Solo descuenta si todavía hay stock suficiente
+                        // Solo descuenta si todavía hay stock suficiente.
+                        // Por qué se revisa aquí y no solo en la BLL: si dos personas venden el último
+                        // producto al mismo tiempo, las dos pasarían la validación de la BLL. Con el
+                        // "AND stock >= @cantidad" MySQL solo deja ganar a una; la otra afecta 0 filas,
+                        // se lanza la excepción y la transacción deshace toda esa venta.
                         string queryStock = "UPDATE productos SET stock = stock - @cantidad WHERE codigo = @codigo AND stock >= @cantidad";
                         using (MySqlCommand cmd = new MySqlCommand(queryStock, conn, transaccion))
                         {

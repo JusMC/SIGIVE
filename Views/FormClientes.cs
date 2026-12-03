@@ -14,7 +14,10 @@ namespace SIGIVE.Views
         private ClienteBLL clienteBLL;
         private int idSeleccionado;
 
-        // Constructor
+        /// <summary>
+        ///     Crea el formulario y carga la tabla de clientes.
+        ///     idSeleccionado = -1 significa que todavía no se ha elegido ningún cliente.
+        /// </summary>
         public FormClientes()
         {
             InitializeComponent();
@@ -64,6 +67,7 @@ namespace SIGIVE.Views
             return cliente;
         }
 
+        // Agregar: lee las cajas de texto, la BLL valida y, si todo está bien, se guarda en MySQL
         private void btnAgregar_Click(object sender, EventArgs e)
         {
             try
@@ -88,6 +92,7 @@ namespace SIGIVE.Views
             }
         }
 
+        // Actualizar: guarda los cambios del cliente seleccionado en la tabla
         private void btnActualizar_Click(object sender, EventArgs e)
         {
             try
@@ -108,6 +113,7 @@ namespace SIGIVE.Views
             }
         }
 
+        // Eliminar: pide confirmación y borra el cliente (la BLL no deja si tiene ventas)
         private void btnEliminar_Click(object sender, EventArgs e)
         {
             if (idSeleccionado == -1)
@@ -137,6 +143,7 @@ namespace SIGIVE.Views
             }
         }
 
+        // Ver información: muestra los datos del cliente usando ObtenerInformacion() (polimorfismo)
         private void btnVerInfo_Click(object sender, EventArgs e)
         {
             try
@@ -158,6 +165,7 @@ namespace SIGIVE.Views
             }
         }
 
+        // Limpiar: vacía las cajas de texto para empezar de nuevo
         private void btnLimpiar_Click(object sender, EventArgs e)
         {
             Limpiar();

@@ -16,7 +16,10 @@ namespace SIGIVE.Views
         // Código del producto seleccionado ("" = ninguno)
         private string codigoSeleccionado;
 
-        // Constructor
+        /// <summary>
+        ///     Crea el formulario, llena el ComboBox de categorías y carga la tabla de productos.
+        ///     codigoSeleccionado vacío significa que todavía no se ha elegido ningún producto.
+        /// </summary>
         public FormProductos()
         {
             InitializeComponent();
@@ -118,6 +121,7 @@ namespace SIGIVE.Views
             return producto;
         }
 
+        // Agregar: lee el formulario, la BLL valida (código único, precio y stock no negativos) y se guarda
         private void btnAgregar_Click(object sender, EventArgs e)
         {
             try
@@ -138,6 +142,7 @@ namespace SIGIVE.Views
             }
         }
 
+        // Actualizar: guarda los cambios del producto seleccionado (el código no se cambia)
         private void btnActualizar_Click(object sender, EventArgs e)
         {
             if (codigoSeleccionado == "")
@@ -164,6 +169,7 @@ namespace SIGIVE.Views
             }
         }
 
+        // Eliminar: pide confirmación y borra el producto (la BLL no deja si ya se vendió)
         private void btnEliminar_Click(object sender, EventArgs e)
         {
             if (codigoSeleccionado == "")
@@ -193,11 +199,13 @@ namespace SIGIVE.Views
             }
         }
 
+        // Limpiar: vacía el formulario para empezar de nuevo
         private void btnLimpiar_Click(object sender, EventArgs e)
         {
             Limpiar();
         }
 
+        // Buscar: filtra la tabla por nombre o código (la BLL usa LINQ)
         private void btnBuscar_Click(object sender, EventArgs e)
         {
             try

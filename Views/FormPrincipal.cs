@@ -7,7 +7,9 @@ namespace SIGIVE.Views
     /// </summary>
     public partial class FormPrincipal : Form
     {
-        // Constructor
+        /// <summary>
+        ///     Crea el menú principal. La prueba de conexión a MySQL se hace en el evento Load.
+        /// </summary>
         public FormPrincipal()
         {
             InitializeComponent();
@@ -23,6 +25,7 @@ namespace SIGIVE.Views
             }
         }
 
+        // Abre el módulo de clientes. ShowDialog bloquea el menú hasta que se cierre
         private void btnClientes_Click(object sender, EventArgs e)
         {
             // using: libera el formulario cuando se cierra
@@ -32,6 +35,7 @@ namespace SIGIVE.Views
             }
         }
 
+        // Abre el módulo de productos
         private void btnProductos_Click(object sender, EventArgs e)
         {
             using (FormProductos form = new FormProductos())
@@ -40,6 +44,7 @@ namespace SIGIVE.Views
             }
         }
 
+        // Abre el módulo de ventas
         private void btnVentas_Click(object sender, EventArgs e)
         {
             using (FormVentas form = new FormVentas())
@@ -48,6 +53,7 @@ namespace SIGIVE.Views
             }
         }
 
+        // Abre el módulo de reportes
         private void btnReportes_Click(object sender, EventArgs e)
         {
             using (FormReportes form = new FormReportes())
@@ -56,6 +62,7 @@ namespace SIGIVE.Views
             }
         }
 
+        // Cierra el programa
         private void btnSalir_Click(object sender, EventArgs e)
         {
             Application.Exit();

@@ -1,23 +1,34 @@
 namespace SIGIVE.DTO
 {
     /// <summary>
-    ///     Números generales que se muestran en el dashboard.
+    ///     Números generales que se muestran en las tarjetas del dashboard.
+    ///     No es una tabla de la base de datos: lo calcula <c>ReporteBLL</c>.
     /// </summary>
     public class ResumenVentasDTO
     {
-        // Cuántas ventas hubo en el rango de fechas
+        /// <summary>
+        ///     Cuántas ventas hubo en el rango de fechas.
+        /// </summary>
         public int CantidadVentas { get; set; }
 
-        // Suma de los totales de esas ventas
+        /// <summary>
+        ///     Suma de los totales de esas ventas.
+        /// </summary>
         public decimal TotalVendido { get; set; }
 
-        // Promedio por venta (TotalVendido / CantidadVentas)
+        /// <summary>
+        ///     Promedio por venta (TotalVendido / CantidadVentas). Es 0 si no hubo ventas.
+        /// </summary>
         public decimal TicketPromedio { get; set; }
 
-        // Cuántos productos tienen stock bajo
+        /// <summary>
+        ///     Cuántos productos tienen stock menor o igual al límite elegido.
+        /// </summary>
         public int ProductosBajoStock { get; set; }
 
-        // Constructor vacío
+        /// <summary>
+        ///     Constructor vacío.
+        /// </summary>
         public ResumenVentasDTO()
         {
         }

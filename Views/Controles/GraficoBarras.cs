@@ -28,7 +28,9 @@ namespace SIGIVE.Views.Controles
         /// </summary>
         public string FormatoValores { get; set; } = "N0";
 
-        // Constructor
+        /// <summary>
+        ///     Crea el gráfico vacío (muestra "Sin datos para mostrar" hasta que se llame a MostrarDatos).
+        /// </summary>
         public GraficoBarras()
         {
             // Evita el parpadeo al redibujar
@@ -40,6 +42,9 @@ namespace SIGIVE.Views.Controles
         /// <summary>
         ///     Cambia los datos del gráfico y lo vuelve a dibujar.
         /// </summary>
+        /// <param name="etiquetas">Texto debajo de cada barra (ej: fechas o nombres de producto).</param>
+        /// <param name="valores">Altura de cada barra. Debe haber uno por etiqueta.</param>
+        /// <exception cref="ArgumentException">Si las dos listas no tienen el mismo tamaño.</exception>
         public void MostrarDatos(List<string> etiquetas, List<decimal> valores)
         {
             if (etiquetas.Count != valores.Count)

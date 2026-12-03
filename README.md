@@ -40,6 +40,7 @@ Sistema de ventas desarrollado en C# que permite gestionar productos, clientes y
 | `DTO/`         | Objetos de transferencia | Clases que llevan los datos entre capas                   |
 | `Excepciones/` | —                      | Excepciones personalizadas (`ValidacionException`, etc.)    |
 | `Utilidades/`  | —                      | `Logger` (errores en `errores.log`) y exportadores a Excel/PDF |
+| `docs/`        | —                      | Documentación técnica y diagramas (ver abajo)               |
 
 Flujo: `Views → BLL → IRepositorio (DAO) → MySQL`
 
@@ -49,6 +50,16 @@ Flujo: `Views → BLL → IRepositorio (DAO) → MySQL`
 - **DAO:** una clase por tabla con el SQL (`ProductoDAO`, `ClienteDAO`, ...).
 - **Repositorio:** cada DAO implementa una interfaz (`IProductoRepositorio`, ...). La BLL solo conoce la interfaz, no MySQL.
 - **Factory:** `DAL/FabricaRepositorios.cs` es el único lugar que decide qué clase concreta se usa. Las BLL piden ahí su repositorio.
+
+## Documentación
+
+La documentación completa está en la carpeta [`docs/`](docs/README.md):
+
+- [Arquitectura](docs/ARQUITECTURA.md): por qué capas y patrones, SOLID, manejo de errores y decisiones de diseño
+- [Diagramas UML](docs/UML.md): diagramas de clases
+- [Base de datos](docs/BASE_DE_DATOS.md): diagrama entidad-relación y tablas
+- [Flujos](docs/FLUJOS.md): diagramas de secuencia (registrar una venta, generar un reporte...)
+- [Archivos](docs/ARCHIVOS.md): qué hace cada archivo de código
 
 ## Funcionalidades
 

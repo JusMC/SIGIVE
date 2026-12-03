@@ -8,7 +8,10 @@ namespace SIGIVE.DAL
     /// </summary>
     public static class ConexionBD
     {
-        // IMPORTANTE: cada uno cambie Uid y Pwd según su MySQL
+        /// <summary>
+        ///     Datos para conectarse a MySQL: servidor, base de datos, usuario y contraseña.
+        ///     IMPORTANTE: cada integrante cambie Uid y Pwd según su MySQL.
+        /// </summary>
         public static readonly string CadenaConexion = "Server=localhost;Database=sistema_ventas;Uid=root;Pwd=;";
 
         /// <summary>

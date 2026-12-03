@@ -18,7 +18,9 @@ namespace SIGIVE.Views
         // La venta que se está armando en pantalla (todavía no está guardada)
         private VentaDTO ventaActual;
 
-        // Constructor
+        /// <summary>
+        ///     Crea el formulario con una venta nueva vacía y carga clientes, productos e historial.
+        /// </summary>
         public FormVentas()
         {
             InitializeComponent();
@@ -124,6 +126,7 @@ namespace SIGIVE.Views
             MostrarDetalle();
         }
 
+        // Agregar producto a la venta en pantalla (todavía no se guarda ni se descuenta stock)
         private void btnAgregarProducto_Click(object sender, EventArgs e)
         {
             try
@@ -149,6 +152,7 @@ namespace SIGIVE.Views
             }
         }
 
+        // Quitar de la venta el producto seleccionado en la tabla de detalle
         private void btnQuitarProducto_Click(object sender, EventArgs e)
         {
             if (dgvDetalle.CurrentRow == null)
@@ -173,6 +177,7 @@ namespace SIGIVE.Views
             }
         }
 
+        // Registrar: guarda la venta en MySQL y descuenta el stock (todo en una transacción)
         private void btnRegistrarVenta_Click(object sender, EventArgs e)
         {
             try
@@ -214,6 +219,7 @@ namespace SIGIVE.Views
             }
         }
 
+        // Nueva venta: descarta la venta actual (pregunta antes si tiene productos)
         private void btnNuevaVenta_Click(object sender, EventArgs e)
         {
             if (ventaActual.Detalles.Count > 0 &&
@@ -225,7 +231,8 @@ namespace SIGIVE.Views
             NuevaVenta();
         }
 
-        // PENDIENTE: al hacer doble clic en una venta registrada, mostrar sus productos
+        // PENDIENTE: al hacer doble clic en una venta registrada, mostrar sus productos.
+        // Mientras tanto, el detalle de cada venta se puede ver en Reportes > pestaña Ventas.
         // (ya existe ventaBLL.ObtenerDetalles(ventaId) para eso)
     }
 }
