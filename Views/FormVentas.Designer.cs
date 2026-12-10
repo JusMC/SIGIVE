@@ -41,6 +41,7 @@ namespace SIGIVE.Views
             btnQuitarProducto = new Button();
             btnNuevaVenta = new Button();
             btnRegistrarVenta = new Button();
+            btnEliminarVenta = new Button();
             dgvDetalle = new DataGridView();
             dgvVentas = new DataGridView();
             ((System.ComponentModel.ISupportInitialize)nudCantidad).BeginInit();
@@ -185,6 +186,16 @@ namespace SIGIVE.Views
             lblVentas.TabIndex = 13;
             lblVentas.Text = "Ventas registradas:";
             //
+            // btnEliminarVenta
+            //
+            btnEliminarVenta.Location = new Point(710, 424);
+            btnEliminarVenta.Name = "btnEliminarVenta";
+            btnEliminarVenta.Size = new Size(170, 32);
+            btnEliminarVenta.TabIndex = 15;
+            btnEliminarVenta.Text = "Eliminar venta";
+            btnEliminarVenta.UseVisualStyleBackColor = true;
+            btnEliminarVenta.Click += btnEliminarVenta_Click;
+            //
             // dgvVentas
             //
             dgvVentas.AllowUserToAddRows = false;
@@ -221,6 +232,7 @@ namespace SIGIVE.Views
             Controls.Add(btnRegistrarVenta);
             Controls.Add(lblVentas);
             Controls.Add(dgvVentas);
+            Controls.Add(btnEliminarVenta);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
             Name = "FormVentas";
@@ -248,6 +260,7 @@ namespace SIGIVE.Views
         private Button btnQuitarProducto;
         private Button btnNuevaVenta;
         private Button btnRegistrarVenta;
+        private Button btnEliminarVenta;
         private DataGridView dgvDetalle;
         private DataGridView dgvVentas;
     }

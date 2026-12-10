@@ -128,6 +128,25 @@ namespace SIGIVE.BLL
         }
 
         /// <summary>
+        ///     Elimina (deshace) una venta ya registrada. El repositorio devuelve el stock
+        ///     de sus productos al inventario, todo en una transacción.
+        /// </summary>
+        /// <param name="ventaId">Número de la venta a eliminar.</param>
+        /// <exception cref="ValidacionException">Si no se eligió una venta o si ya no existe.</exception>
+        public void Eliminar(int ventaId)
+        {
+            if (ventaId <= 0)
+            {
+                throw new ValidacionException("Seleccione una venta de la tabla de ventas registradas.");
+            }
+
+            if (ventaRepositorio.Eliminar(ventaId) == false)
+            {
+                throw new ValidacionException("La venta #" + ventaId + " ya no existe. Puede que otra persona la haya eliminado.");
+            }
+        }
+
+        /// <summary>
         ///     Devuelve todas las ventas registradas.
         /// </summary>
         public List<VentaDTO> ObtenerTodas()

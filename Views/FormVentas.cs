@@ -231,6 +231,54 @@ namespace SIGIVE.Views
             NuevaVenta();
         }
 
+        // Eliminar venta: deshace la venta seleccionada y devuelve el stock de sus productos
+        private void btnEliminarVenta_Click(object sender, EventArgs e)
+        {
+            VentaDTO? venta = dgvVentas.CurrentRow?.DataBoundItem as VentaDTO;
+            if (venta == null)
+            {
+                Mensajes.Advertencia("Seleccione una venta de la tabla de ventas registradas.");
+                return;
+            }
+
+            try
+            {
+                // Mostrar qué productos van a volver al inventario antes de confirmar
+                string productos = "";
+                foreach (DetalleVentaDTO detalle in ventaBLL.ObtenerDetalles(venta.Id))
+                {
+                    productos += "\n   • " + detalle.Cantidad + " x " + detalle.ProductoNombre;
+                }
+
+                string pregunta = "¿Desea eliminar la venta #" + venta.Id + " de " + venta.ClienteNombre +
+                                  " (total " + venta.Total.ToString("N2") + ")?\n\n" +
+                                  "Se devolverá al inventario:" + productos + "\n\n" +
+                                  "Esta acción no se puede deshacer.";
+
+                if (Mensajes.Confirmar(pregunta) == false)
+                {
+                    return;
+                }
+
+                ventaBLL.Eliminar(venta.Id);
+                Mensajes.Info("Venta #" + venta.Id + " eliminada. El stock de sus productos fue devuelto.");
+
+                // El stock cambió: se recargan los productos y el historial
+                CargarProductos();
+                CargarVentasRegistradas();
+            }
+            catch (ValidacionException ex)
+            {
+                // Por ejemplo, otra persona ya la eliminó: se avisa y se refresca la lista
+                Mensajes.Advertencia(ex.Message);
+                CargarVentasRegistradas();
+            }
+            catch (Exception ex)
+            {
+                Mensajes.Error(ex);
+            }
+        }
+
         // PENDIENTE: al hacer doble clic en una venta registrada, mostrar sus productos.
         // Mientras tanto, el detalle de cada venta se puede ver en Reportes > pestaña Ventas.
         // (ya existe ventaBLL.ObtenerDetalles(ventaId) para eso)

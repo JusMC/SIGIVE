@@ -39,7 +39,7 @@ SIGIVE/
 | `FormPrincipal.cs` | El **menú** con botones para ir a Clientes, Productos, Ventas y Reportes. Al abrir, revisa que MySQL esté conectado |
 | `FormClientes.cs` | Pantalla para **agregar, actualizar, eliminar y ver clientes** |
 | `FormProductos.cs` | Pantalla para **agregar, actualizar, eliminar, buscar y ver productos** |
-| `FormVentas.cs` | Pantalla para **hacer una venta**: elegir cliente, agregar productos y registrar |
+| `FormVentas.cs` | Pantalla para **hacer una venta**: elegir cliente, agregar productos y registrar. También permite **eliminar una venta registrada** |
 | `FormReportes.cs` | Pantalla de **reportes**: tablas por pestaña, dashboard con gráficos y botones para exportar |
 | `Mensajes.cs` | Muestra las **ventanitas de aviso** ("Guardado", "Revise los datos", "Error", "¿Está seguro?") |
 | `Controles/GraficoBarras.cs` | **Dibuja los gráficos de barras** del dashboard con GDI+ |
@@ -64,7 +64,7 @@ SIGIVE/
 | `ClienteDAO.cs` | **Guarda, busca, cambia y borra clientes** en MySQL |
 | `ProductoDAO.cs` | **Guarda, busca, cambia y borra productos** en MySQL |
 | `CategoriaDAO.cs` | **Guarda y busca categorías** en MySQL |
-| `VentaDAO.cs` | **Guarda la venta y baja el stock** en una transacción (si algo falla, **no guarda nada**). También lee ventas y detalles |
+| `VentaDAO.cs` | **Guarda la venta y baja el stock** en una transacción (si algo falla, **no guarda nada**). También **elimina una venta y devuelve el stock**, y lee ventas y detalles |
 | `FabricaRepositorios.cs` | La **fábrica** (patrón Factory): entrega el DAO correcto a quien lo pida. Es el único lugar donde se crean los DAO |
 | `Interfaces/IClienteRepositorio.cs` | **Contrato** (patrón Repositorio): lista lo que el repositorio de clientes debe saber hacer |
 | `Interfaces/IProductoRepositorio.cs` | Contrato del repositorio de productos |

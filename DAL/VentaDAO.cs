@@ -176,6 +176,103 @@ namespace SIGIVE.DAL
         }
 
         /// <summary>
+        ///     Elimina (deshace) una venta y DEVUELVE el stock de sus productos.
+        ///     Usa una transacción, igual que <see cref="Registrar"/>: o se hace TODO
+        ///     (devolver stock, borrar detalles y borrar la venta) o no se hace NADA.
+        /// </summary>
+        /// <param name="ventaId">Número de la venta a eliminar.</param>
+        /// <returns>true si la eliminó; false si la venta no existe (por ejemplo, otra persona ya la borró).</returns>
+        public bool Eliminar(int ventaId)
+        {
+            using (MySqlConnection conn = ConexionBD.ObtenerConexion())
+            {
+                conn.Open();
+                MySqlTransaction transaccion = conn.BeginTransaction();
+
+                try
+                {
+                    // 1. Revisar que la venta exista y BLOQUEARLA (FOR UPDATE).
+                    //    Por qué bloquear: si dos personas eliminan la misma venta al mismo tiempo,
+                    //    la segunda espera aquí hasta que la primera termine; después ya no la encuentra
+                    //    y así el stock no se devuelve dos veces.
+                    string queryVenta = "SELECT id FROM ventas WHERE id = @venta FOR UPDATE";
+                    using (MySqlCommand cmd = new MySqlCommand(queryVenta, conn, transaccion))
+                    {
+                        cmd.Parameters.AddWithValue("@venta", ventaId);
+                        if (cmd.ExecuteScalar() == null)
+                        {
+                            transaccion.Rollback();
+                            return false;
+                        }
+                    }
+
+                    // 2. Leer los productos y cantidades DESDE LA BASE DE DATOS
+                    //    (no desde la pantalla, que podría estar desactualizada)
+                    List<DetalleVentaDTO> detalles = new List<DetalleVentaDTO>();
+                    string queryDetalles = "SELECT producto_codigo, cantidad FROM detalle_venta WHERE venta_id = @venta";
+                    using (MySqlCommand cmd = new MySqlCommand(queryDetalles, conn, transaccion))
+                    {
+                        cmd.Parameters.AddWithValue("@venta", ventaId);
+                        using (MySqlDataReader dr = cmd.ExecuteReader())
+                        {
+                            while (dr.Read())
+                            {
+                                DetalleVentaDTO detalle = new DetalleVentaDTO();
+                                detalle.ProductoCodigo = dr["producto_codigo"].ToString() ?? "";
+                                detalle.Cantidad = Convert.ToInt32(dr["cantidad"]);
+                                detalles.Add(detalle);
+                            }
+                        }
+                        // El reader se cierra aquí: MySQL no deja ejecutar otro comando con un reader abierto
+                    }
+
+                    // 3. Devolver el stock de cada producto (lo contrario de Registrar)
+                    foreach (DetalleVentaDTO detalle in detalles)
+                    {
+                        string queryStock = "UPDATE productos SET stock = stock + @cantidad WHERE codigo = @codigo";
+                        using (MySqlCommand cmd = new MySqlCommand(queryStock, conn, transaccion))
+                        {
+                            cmd.Parameters.AddWithValue("@cantidad", detalle.Cantidad);
+                            cmd.Parameters.AddWithValue("@codigo", detalle.ProductoCodigo);
+
+                            // No debería pasar (la llave foránea no deja borrar productos vendidos),
+                            // pero si el producto no existe, mejor cancelar todo que perder ese stock
+                            if (cmd.ExecuteNonQuery() == 0)
+                            {
+                                throw new InvalidOperationException("No se encontró el producto " + detalle.ProductoCodigo +
+                                                                    " para devolverle el stock.");
+                            }
+                        }
+                    }
+
+                    // 4. Borrar los detalles y después la cabecera.
+                    //    (detalle_venta tiene ON DELETE CASCADE, pero se borran a propósito para que quede claro)
+                    using (MySqlCommand cmd = new MySqlCommand("DELETE FROM detalle_venta WHERE venta_id = @venta", conn, transaccion))
+                    {
+                        cmd.Parameters.AddWithValue("@venta", ventaId);
+                        cmd.ExecuteNonQuery();
+                    }
+
+                    using (MySqlCommand cmd = new MySqlCommand("DELETE FROM ventas WHERE id = @venta", conn, transaccion))
+                    {
+                        cmd.Parameters.AddWithValue("@venta", ventaId);
+                        cmd.ExecuteNonQuery();
+                    }
+
+                    // 5. Todo salió bien: confirmar los cambios
+                    transaccion.Commit();
+                    return true;
+                }
+                catch
+                {
+                    // Algo falló: deshacer todo (el stock y la venta quedan como estaban)
+                    transaccion.Rollback();
+                    throw;
+                }
+            }
+        }
+
+        /// <summary>
         ///     Convierte la fila actual del reader en un DetalleVentaDTO.
         /// </summary>
         private DetalleVentaDTO LeerDetalle(MySqlDataReader dr)

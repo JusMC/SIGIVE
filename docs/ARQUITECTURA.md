@@ -211,6 +211,8 @@ catch (Exception ex)             // ...y al final la general
 | **`decimal` para dinero** (no `double`) | `double` tiene errores de redondeo con decimales (0.1 + 0.2 ≠ 0.3); `decimal` no |
 | **Código del producto como texto** (`"P001"`) | Así lo maneja una tienda real; además sirve como llave primaria |
 | **Campos opcionales como `NULL`** (`ConexionBD.ValorONulo`) | Un teléfono vacío se guarda como `NULL` y no como `""`, que es lo correcto en bases de datos |
+| **Eliminar una venta devuelve el stock en una transacción** (`VentaDAO.Eliminar`) | Es la operación inversa de registrar: suma las cantidades al stock y borra detalles y cabecera, todo o nada. La venta se bloquea con `FOR UPDATE` para que dos eliminaciones al mismo tiempo no devuelvan el stock dos veces |
+| **Eliminar la venta (y no "anularla")** | Es más simple y es lo que se pidió. En un negocio real se suele **anular** (marcarla como anulada y conservarla) para no perder el historial contable |
 | **No dejar borrar clientes/productos con ventas** | Se perdería el historial. MySQL lo impide con la llave foránea (error 1451) y la BLL lo convierte en un aviso claro |
 | **Una interfaz por entidad** (no `IRepositorio<T>` genérico) | Las entidades no tienen las mismas operaciones; una genérica obligaría a dejar métodos vacíos |
 | **Gráficos propios con GDI+** (`GraficoBarras`) | Se probó la librería ScottPlot, pero traía dependencias de .NET Framework con advertencias de compatibilidad. Un control propio no necesita nada extra y se explica fácil |

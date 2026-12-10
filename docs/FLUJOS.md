@@ -108,6 +108,56 @@ sequenceDiagram
 
 ---
 
+### 2.3 Eliminar (deshacer) una venta y devolver el stock
+
+```mermaid
+sequenceDiagram
+    actor U as Usuario
+    participant F as FormVentas
+    participant B as VentaBLL
+    participant R as IVentaRepositorio<br/>(VentaDAO)
+    participant DB as MySQL
+
+    U->>F: Selecciona una venta registrada y presiona "Eliminar venta"
+    F->>B: ObtenerDetalles(ventaId)
+    B-->>F: Productos de la venta
+    F->>U: "¿Desea eliminar la venta #N? Se devolverá al inventario: ..."
+    U->>F: Sí
+    F->>B: Eliminar(ventaId)
+    B->>B: ¿Se eligió una venta? (Id mayor a 0)
+    B->>R: Eliminar(ventaId)
+    R->>DB: BEGIN TRANSACTION
+    R->>DB: SELECT ... FROM ventas WHERE id = ... FOR UPDATE (bloquea la venta)
+    alt La venta ya no existe
+        R->>DB: ROLLBACK
+        R-->>B: false
+        B-->>F: throw ValidacionException("La venta ya no existe...")
+        F-->>U: Aviso y recarga la lista
+    else La venta existe
+        R->>DB: SELECT producto_codigo, cantidad FROM detalle_venta
+        loop Por cada producto de la venta
+            R->>DB: UPDATE productos SET stock = stock + cantidad
+        end
+        R->>DB: DELETE FROM detalle_venta / DELETE FROM ventas
+        R->>DB: COMMIT
+        R-->>B: true
+        F-->>U: "Venta #N eliminada. El stock fue devuelto." y recarga productos y ventas
+    end
+```
+
+**Validaciones y protecciones:**
+
+| Qué se revisa | Dónde | Por qué |
+|---|---|---|
+| Que haya una venta seleccionada | Formulario y `VentaBLL` | No se puede eliminar "nada" |
+| Confirmación mostrando los productos que vuelven | Formulario | Es una acción que no se puede deshacer |
+| Que la venta todavía exista | `VentaDAO` (devuelve `false`) → `VentaBLL` (aviso) | Otra persona pudo eliminarla mientras tanto |
+| Bloqueo de la venta (`FOR UPDATE`) | `VentaDAO` | Si dos personas eliminan la misma venta a la vez, la segunda espera y luego ya no la encuentra: **el stock no se devuelve dos veces** |
+| Las cantidades se leen **de la base de datos** | `VentaDAO` | La pantalla podría estar desactualizada |
+| Transacción (todo o nada) | `VentaDAO` | Si falla a la mitad, no queda stock devuelto sin borrar la venta (ni al revés) |
+
+---
+
 ## 3. Generar un reporte y exportarlo
 
 ```mermaid

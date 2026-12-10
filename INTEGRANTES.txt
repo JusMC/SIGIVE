@@ -1,0 +1,18 @@
+﻿PROYECTO FINAL - PROGRAMACION 5
+SIGIVE - Sistema de Gestion de Inventario y Ventas
+
+Grupo: 4
+
+Integrantes:
+- Justin Méndez
+- Sebastián Elizondo
+- Emerson Arguello
+- Isaac Rodriguez
+- Andy Melendez
+- Jeremy Chaves
+
+Repositorio de GitHub:
+https://github.com/JusMC/SIGIVE
+
+Script de la base de datos:
+database/schema.sql

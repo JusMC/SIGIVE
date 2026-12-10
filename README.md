@@ -66,6 +66,7 @@ La documentación completa está en la carpeta [`docs/`](docs/README.md):
 - CRUD de productos (código, nombre, descripción, precio, stock)
 - CRUD de clientes (ID, nombre, teléfono, correo electrónico)
 - Registro de ventas con detalle de productos, cantidades y total
+- Eliminación (deshacer) de una venta registrada, devolviendo el stock de sus productos
 - Reportes (menú **Reportes**), filtrados por rango de fechas:
   - **Ventas:** filtro por cliente, detalle de la venta seleccionada y total
   - **Productos:** inventario, con filtro de stock bajo (filas en rojo) y valor del inventario

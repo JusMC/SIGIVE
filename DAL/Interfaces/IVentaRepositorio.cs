@@ -27,5 +27,13 @@ namespace SIGIVE.DAL.Interfaces
         ///     Devuelve los detalles de todas las ventas (para reportes).
         /// </summary>
         List<DetalleVentaDTO> ObtenerTodosLosDetalles();
+
+        /// <summary>
+        ///     Elimina (deshace) una venta y devuelve al inventario el stock de sus productos.
+        ///     Si algo falla no se cambia nada.
+        /// </summary>
+        /// <param name="ventaId">Número de la venta a eliminar.</param>
+        /// <returns>true si la eliminó; false si la venta ya no existía.</returns>
+        bool Eliminar(int ventaId);
     }
 }

@@ -154,6 +154,7 @@ classDiagram
         +ObtenerTodas() List~VentaDTO~
         +ObtenerDetalles(int) List~DetalleVentaDTO~
         +ObtenerTodosLosDetalles() List~DetalleVentaDTO~
+        +Eliminar(int) bool
     }
 
     class ProductoDAO
@@ -250,6 +251,7 @@ classDiagram
         +QuitarProducto(VentaDTO, string) void
         +CalcularTotal(VentaDTO) decimal
         +Registrar(VentaDTO) void
+        +Eliminar(int) void
         +ObtenerTodas() List~VentaDTO~
         +ObtenerDetalles(int) List~DetalleVentaDTO~
         +CalcularTotalVendido() decimal
